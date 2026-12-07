@@ -1,0 +1,12 @@
+FROM phi3.5-mini-instruct-local:Q4_K_M
+TEMPLATE """{{ if .System }}<|system|>
+{{ .System }}<|end|>
+{{ end }}{{ if .Prompt }}<|user|>
+{{ .Prompt }}<|end|>
+{{ end }}<|assistant|>
+{{ .Response }}<|end|>
+"""
+PARAMETER stop <|system|>
+PARAMETER stop <|user|>
+PARAMETER stop <|end|>
+PARAMETER stop <|assistant|>

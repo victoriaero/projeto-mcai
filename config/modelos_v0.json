@@ -1,0 +1,83 @@
+{
+ "servidor": "Ollama 0.21.2 (sistema), http://localhost:11434",
+ "data": "2026-11-18",
+ "inferencia": {
+  "temperature": 0.1,
+  "num_predict": 1024,
+  "num_ctx": 8192,
+  "formato_forcado": "só MediPhi (ver modelo); demais sem esquema, com 0% de falhas no piloto; Gemma importado cai com geração guiada",
+  "prompt": "H-DDx apêndice B.2"
+ },
+ "modelos": [
+  {
+   "nome": "Gemma-3-27B",
+   "tag_ollama": "gemma3-27b-it-hf:Q4_K_M",
+   "digest": "9ae7ac5826b59a15fc005e70e56847c48db17d69c0dc641baff733c52c20a20c",
+   "origem": "/scratch/LLMs/models/gemma/gemma-3-27b-it (HF) importado com ollama create -q q4_K_M",
+   "quantizacao": "Q4_K_M",
+   "equivalente_hddx": "Gemma3-27B (GPTQ 4-bit)"
+  },
+  {
+   "nome": "MedGemma-27B",
+   "tag_ollama": "medgemma-27b-hf:Q4_K_M",
+   "digest": "110f9ec021b115b6614dfa641daa602ce82193365572614919b6b7b0c3e98ef3",
+   "origem": "registro Ollama medgemma:27b (Q4_K_M)",
+   "quantizacao": "Q4_K_M",
+   "equivalente_hddx": "MedGemma-27B"
+  },
+  {
+   "nome": "MediPhi",
+   "tag_ollama": "hf.co/mradermacher/MediPhi-Instruct-GGUF:Q4_K_M",
+   "digest": "079bc21b6be3ff170db4407f6faddadc8076cad532afe7286e1249198c8a3b93",
+   "origem": "GGUF mradermacher Q4_K_M",
+   "quantizacao": "unknown",
+   "equivalente_hddx": "MediPhi",
+   "formato_forcado": {
+    "type": "object",
+    "properties": {
+     "diagnoses": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "diagnoses"
+    ]
+   },
+   "nota_formato": "Sem esquema, 32% das respostas no piloto não seguiram o formato (outras chaves). Esquema do H-DDx (B.3: lista de texto) imposto por geração guiada, sem fixar o número de itens; forçar 5 itens gera lixo no 5º."
+  },
+  {
+   "nome": "Qwen3.6-27B",
+   "tag_ollama": "qwen3.6-27b-local-nothink:Q4_K_M",
+   "digest": "ebd94e105788fd648ce40df80359492b5ad6df2708f96d444c827ee7337cb359",
+   "origem": "/scratch/LLMs/models/qwen/qwen3.6-27b (HF) importado com ollama create -q q4_K_M; raciocínio desligado",
+   "quantizacao": "Q4_K_M",
+   "equivalente_hddx": "— (família Qwen3 no H-DDx)"
+  },
+  {
+   "nome": "Phi-3.5-mini",
+   "tag_ollama": "phi3.5-mini-hf:Q4_K_M",
+   "digest": "e3c29afbc46b2e65608e27e74d1e0585e86567f933e47aab4c0610feb7e54e42",
+   "origem": "modelos/Phi-3.5-mini-instruct (HF microsoft/Phi-3.5-mini-instruct, rev 2fe192450127e6a83f7441aef6e3ca586c338b77) importado com ollama create -q q4_K_M; template do MediPhi (config/ollama/2_phi3.5mini_template_mediphi.Modelfile)",
+   "quantizacao": "Q4_K_M",
+   "equivalente_hddx": "Phi-3.5-mini",
+   "formato_forcado": {
+    "type": "object",
+    "properties": {
+     "diagnoses": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "diagnoses"
+    ]
+   },
+   "nota_formato": "Emenda 12: mesmo esquema do MediPhi, decidido a priori para o par ter condições idênticas."
+  }
+ ]
+}
